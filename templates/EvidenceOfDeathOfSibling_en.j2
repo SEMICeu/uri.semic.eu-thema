@@ -88,7 +88,8 @@ This specification uses the following prefixes to shorten the URIs for readabili
 
 	<table id="table-namespaces" class="simple">
 		<thead><tr><th>Prefix</th><th>Namespace IRI</th></tr></thead>
-		<tbody>           
+		<tbody> 
+			<tr><td><code>adms</code></td><td><code>http://www.w3.org/ns/adms#</code></td></tr> 		
 			<tr><td><code>cv</code></td><td><code>http://data.europa.eu/m8g/</code></td></tr>
 			<tr><td><code>dct</code></td><td><code>http://purl.org/dc/terms/</code></td></tr>
 			<tr><td><code>foaf</code></td><td><code>http://xmlns.com/foaf/0.1/</code></td></tr>
@@ -152,7 +153,7 @@ This specification uses the following prefixes to shorten the URIs for readabili
     <p>The design of the XML schema is based on the <a href="https://www.oracle.com/technical-resources/articles/java/design-patterns.html">Garden Of Eden Pattern</a> where complex types and elements are defined globals so they can be reused.</p>
     
     <p>Restrictions on the presence of fields and on their values is delegated to schematron file, that can vary on the XML consumer and could be provided by XML providers, such as those on code list.
-    OOTS provides certain <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/TDD/pages/920061693/3.5+-+Code+Lists+v1.2.3+September+2025">code list</a> in Genericode format that can be used via schematron. Additional code list, such as the one of Sex in he current evidence, could be take from the the <a href="https://op.europa.eu/en/web/eu-vocabularies/authority-tables">Publications Office Authority Tables</a>.</p>
+    OOTS provides certain <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/TDD/pages/920061693/3.5+-+Code+Lists+v1.2.3+September+2025">code list</a> in Genericode format that can be used via schematron. Additional code list, such as the one of Sex in the current evidence, could be taken from the the <a href="https://op.europa.eu/en/web/eu-vocabularies/authority-tables">Publications Office Authority Tables</a>.</p>
 
 {% endblock %} 
 
