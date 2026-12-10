@@ -13,31 +13,35 @@
 
 ex:evidenceofbirth1 sdg:hasAttributeSet ex:attributeSet1 ;
 	dct:subject ex:person1 ;
-	sdg:hasBirth ex:birth1 ;
+	sdg:proves ex:birth1 ;
 	a sdg:EvidenceOfBirth .
 
 ex:attributeSet1 sdg:hasAttribute ex:attribute1, ex:attribute2 ;
 	a sdg:AttributeSet .
 
 ex:attribute1 rdfs:label "IssuingDate" ;
-	rdf:value "2025-07-15"^^xsd:date ;
+	dct:type xsd:date ;
+	rdf:value "2025-07-15" ;
 	a sdg:Attribute .
 
 ex:attribute2 rdfs:label "IssuingAuthority" ;
-	rdf:value "Département Affaires citoyennes de la Ville de Bruxelles"@fr ;
+	dct:type xsd:string ;
+	dct:language <http://publications.europa.eu/resource/authority/language/FRA> ;
+	rdf:value "Département Affaires citoyennes de la Ville de Bruxelles" ;
 	a sdg:Attribute .
 
 ex:person1 foaf:givenName "René François Ghislain"@fr ;
 	foaf:familyName "Magritte"@fr ;
-	cv:sex <http://publications.europa.eu/resource/authority/human-sex/MALE> ;
+	cv:birthDate "1898-11-21"^^cv:GenericDate ;
+	sdg:bornDuring ex:birth1 ;
 	adms:identifier ex:identifier1 ;
 	a person:Person .
 
 <http://publications.europa.eu/resource/authority/human-sex/MALE> a skos:Concept .
 
-ex:birth1 cv:birthDate "1898-11-21"^^cv:genericDate ;
+ex:birth1 cv:sex <http://publications.europa.eu/resource/authority/human-sex/MALE> ;
 	person:placeOfBirth ex:location1 ;
-	person:countryOfBirth ex:location2 ;
+	person:countryOfBirth <http://publications.europa.eu/resource/authority/country/BEL> ;
 	sdg:hasAttributeSet ex:attributeSet2 ;
 	a sdg:Birth .
 
@@ -45,21 +49,31 @@ ex:attributeSet2 sdg:hasAttribute ex:attribute3, ex:attribute4 ;
 	a sdg:AttributeSet .
 
 ex:attribute3 rdfs:label "TimeOfBirth" ;
-	rdf:value "09:00:00"^^xsd:time ;
+	dct:type xsd:time ;
+	rdf:value "09:00:00" ;
 	a sdg:Attribute .
 
 ex:attribute4 rdfs:label "FamilyNameAtBirth" ;
-	rdf:value "Magritte"@fr ;
+	dct:language <http://publications.europa.eu/resource/authority/language/FRA> ;
+	rdf:value "Magritte" ;
 	a sdg:Attribute .
 
 ex:location1 locn:geographicName "Brussel"@nl ;
 	a dct:Location .
 
-ex:location2 locn:geographicName "BE"@fr ;
+<http://publications.europa.eu/resource/authority/country/BEL> locn:geographicName "Belgique"@fr ;
 	a dct:Location .
 
 ex:identifier1 dct:issued "2025-05-18"^^xsd:date ;
 	skos:notation "1234567" ;
 	adms:schemaAgency "Agency ID" ;
 	a adms:Identifier .
+
+xsd:date a rdfs:Datatype .
+
+xsd:string a rdfs:Datatype .
+
+xsd:time a rdfs:Datatype .
+
+<http://publications.europa.eu/resource/authority/language/FRA> a skos:Concept .
 

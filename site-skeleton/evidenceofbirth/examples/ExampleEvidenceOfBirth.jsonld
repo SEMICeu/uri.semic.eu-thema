@@ -1,6 +1,6 @@
 {
   "@context": [
-  "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfBirth/releases/0.0.2/context/evidenceofbirth.jsonld",
+  "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfBirth/releases/0.0.3/context/evidenceofbirth.jsonld",
   {
     "adms": "http://www.w3.org/ns/adms#",
     "cv": "http://data.europa.eu/m8g/",
@@ -13,7 +13,9 @@
     "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
     "sdg": "http://data.europa.eu/p4s/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "xsd" : "http://www.w3.org/2001/XMLSchema#"
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+     "dct:type":     { "@type": "@id" },
+     "dct:language": { "@type": "@id" }
   }],
   "@graph": [
     {
@@ -25,7 +27,7 @@
      "dct:subject" : {
 	   "@id": "ex:person1"
 	 },
-     "sdg:hasBirth" : {
+     "sdg:proves" : {
 	   "@id": "ex:birth1"
 	 }
 	},
@@ -44,19 +46,16 @@
      "@id": "ex:attribute1",
      "@type": "Attribute",
      "rdfs:label": "IssuingDate",
-     "rdf:value" : {
-       "@value" : "2025-07-15",
-       "@type": "xsd:date"
-     }
+     "dct:type" : "xsd:date",
+     "rdf:value" : "2025-07-15"
     },
     {
      "@id": "ex:attribute2",
      "@type": "Attribute",
      "rdfs:label": "IssuingAuthority",
-     "rdf:value" : {
-       "@language" : "fr",
-       "@value" : "Département Affaires citoyennes de la Ville de Bruxelles"
-     }
+     "dct:type" : "xsd:string",
+     "dct:language" : "http://publications.europa.eu/resource/authority/language/FRA",
+     "rdf:value" : "Département Affaires citoyennes de la Ville de Bruxelles"
     },
     {
      "@id": "ex:person1",
@@ -69,9 +68,12 @@
        "@language": "fr",
        "@value": "Magritte"     
      },
-     "cv:sex" : {
-       "@id" : "http://publications.europa.eu/resource/authority/human-sex/MALE",
-       "@type" : "skos:Concept"
+     "cv:birthDate" : {
+       "@type": "cv:GenericDate",
+       "@value": "1898-11-21"
+     },
+     "sdg:bornDuring": { 
+       "@id": "ex:birth1" 
      },
      "adms:identifier" : {
        "@id" : "ex:identifier1"
@@ -80,15 +82,15 @@
     {
      "@id": "ex:birth1",
      "@type": "Birth",
-     "cv:birthDate" : {
-       "@type": "cv:genericDate",
-       "@value": "1898-11-21"
+     "cv:sex" : {
+       "@id" : "http://publications.europa.eu/resource/authority/human-sex/MALE",
+       "@type" : "skos:Concept"
      },
      "person:placeOfBirth" : {
        "@id": "ex:location1"
      },
      "person:countryOfBirth" : {
-       "@id": "ex:location2"
+       "@id": "http://publications.europa.eu/resource/authority/country/BEL"
      },
      "sdg:hasAttributeSet" : {
 	   "@id": "ex:attributeSet2"
@@ -109,19 +111,15 @@
      "@id": "ex:attribute3",
      "@type": "Attribute",
      "rdfs:label": "TimeOfBirth",
-     "rdf:value" : {
-       "@value" : "09:00:00",
-       "@type": "xsd:time"
-     }
+     "dct:type" : "xsd:time",
+     "rdf:value" : "09:00:00"
     },
     {
      "@id": "ex:attribute4",
      "@type": "Attribute",
      "rdfs:label": "FamilyNameAtBirth",
-     "rdf:value" : {
-       "@language" : "fr",
-       "@value" : "Magritte"
-     }
+     "dct:language" : "http://publications.europa.eu/resource/authority/language/FRA",
+     "rdf:value" : "Magritte"
     },
    {
     "@id": "ex:location1",
@@ -132,11 +130,11 @@
     }
    },
    {
-    "@id": "ex:location2",
+    "@id": "http://publications.europa.eu/resource/authority/country/BEL",
     "@type": "Location",
     "locn:geographicName" : {
       "@language": "fr",
-      "@value": "BE"
+      "@value": "Belgique"
     }
    },
    {
@@ -148,6 +146,11 @@
      },
 	"skos:notation" : "1234567",
 	"adms:schemaAgency" : "Agency ID"
-   }  
+   },
+  { "@id": "xsd:date",   "@type": "rdfs:Datatype" },
+{ "@id": "xsd:string", "@type": "rdfs:Datatype" },
+{ "@id": "xsd:time",   "@type": "rdfs:Datatype" },
+{ "@id": "http://publications.europa.eu/resource/authority/language/FRA",
+  "@type": "skos:Concept" }
  ]
 }
