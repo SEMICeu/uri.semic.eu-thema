@@ -79,7 +79,6 @@
       "@id": "ex:birth1",
       "@type": "Birth",
       "person:placeOfBirth": { "@id": "ex:location1" },
-      "person:provinceOfBirth": { "@id": "ex:location2" },
       "person:countryOfBirth": { "@id": "ex:location3" },
       "cv:sex": {
         "@id": "http://publications.europa.eu/resource/authority/human-sex/MALE",
@@ -113,11 +112,6 @@
       "@id": "ex:location1",
       "@type": "Location",
       "locn:geographicName": { "@language": "nl", "@value": "Brussel" }
-    },
-    {
-      "@id": "ex:location2",
-      "@type": "Location",
-      "locn:geographicName": { "@language": "nl", "@value": "Brussels Hoofdstedelijk Gewest" }
     },
     {
       "@id": "ex:location3",
