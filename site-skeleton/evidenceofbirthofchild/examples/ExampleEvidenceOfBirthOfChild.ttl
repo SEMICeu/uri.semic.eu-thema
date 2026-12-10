@@ -1,3 +1,4 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cv: <http://data.europa.eu/m8g/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
@@ -11,47 +12,61 @@
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# to generate after generating the json-ld context
-
-ex:proofofbirth1 sdg:hasAttributeSet ex:attributeSet1 ;
-	dct:subject ex:person1 ;
-	sdg:hasBirth ex:birth1 ;
-	a sdg:ProofOfBirthOfChild .
+ex:evidenceofbirthofchild1 sdg:hasAttributeSet ex:attributeSet1 ;
+	dct:subject ex:person1, ex:child1ofperson1 ;
+	sdg:proves ex:birth1 ;
+	a sdg:EvidenceOfBirthOfChild .
 
 ex:attributeSet1 sdg:hasAttribute ex:attribute1, ex:attribute2 ;
 	a sdg:AttributeSet .
 
 ex:attribute1 rdfs:label "IssuingDate" ;
-	rdf:value "2025-07-15"^^xsd:date ;
+	dct:type xsd:date ;
+	rdf:value "2025-07-15" ;
 	a sdg:Attribute .
 
 ex:attribute2 rdfs:label "IssuingAuthority" ;
-	rdf:value "Département Affaires citoyennes de la Ville de Bruxelles"@fr ;
+	dct:language <http://publications.europa.eu/resource/authority/language/FRA> ;
+	rdf:value "Département Affaires citoyennes de la Ville de Bruxelles" ;
 	a sdg:Attribute .
 
 ex:person1 foaf:givenName "René François Ghislain"@fr ;
 	foaf:familyName "Magritte"@fr ;
+	sdg:hasChild ex:child1ofperson1 ;
+	adms:identifier ex:identifier1 ;
 	a person:Person .
 
-<http://publications.europa.eu/resource/authority/human-sex/MALE> a skos:Concept .
+ex:identifier1 dct:issued "2025-05-18"^^xsd:date ;
+	skos:notation "1234567" ;
+	adms:schemaAgency "Agency ID" ;
+	a adms:Identifier .
 
-ex:birth1 cv:birthDate "1898-11-21"^^cv:genericDate ;
-	person:placeOfBirth ex:location1 ;
-	sdg:provinceOfBirth ex:location2 ;
+ex:child1ofperson1 foaf:givenName "Jean-Pierre"@fr ;
+	foaf:familyName "Magritte"@fr ;
+	cv:birthDate "1898-11-21"^^cv:GenericDate ;
+	sdg:bornDuring ex:birth1 ;
+	a person:Person .
+
+ex:birth1 person:placeOfBirth ex:location1 ;
+	person:provinceOfBirth ex:location2 ;
 	person:countryOfBirth ex:location3 ;
-	sdg:assignedSex <http://publications.europa.eu/resource/authority/human-sex/MALE> ;
+	cv:sex <http://publications.europa.eu/resource/authority/human-sex/MALE> ;
 	sdg:hasAttributeSet ex:attributeSet2 ;
 	a sdg:Birth .
+
+<http://publications.europa.eu/resource/authority/human-sex/MALE> a skos:Concept .
 
 ex:attributeSet2 sdg:hasAttribute ex:attribute3, ex:attribute4 ;
 	a sdg:AttributeSet .
 
 ex:attribute3 rdfs:label "TimeOfBirth" ;
-	rdf:value "09:00:00"^^xsd:time ;
+	dct:type xsd:time ;
+	rdf:value "09:00:00" ;
 	a sdg:Attribute .
 
 ex:attribute4 rdfs:label "FamilyNameAtBirth" ;
-	rdf:value "Magritte"@fr ;
+	dct:language <http://publications.europa.eu/resource/authority/language/FRA> ;
+	rdf:value "Magritte" ;
 	a sdg:Attribute .
 
 ex:location1 locn:geographicName "Brussel"@nl ;
@@ -60,5 +75,12 @@ ex:location1 locn:geographicName "Brussel"@nl ;
 ex:location2 locn:geographicName "Brussels Hoofdstedelijk Gewest"@nl ;
 	a dct:Location .
 
-ex:location3 locn:geographicName "BE"@fr ;
+ex:location3 locn:geographicName "Belgique"@fr ;
 	a dct:Location .
+
+xsd:date a rdfs:Datatype .
+
+xsd:time a rdfs:Datatype .
+
+<http://publications.europa.eu/resource/authority/language/FRA> a skos:Concept .
+

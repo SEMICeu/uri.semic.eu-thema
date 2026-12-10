@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Evidence xsi:type="sdg:EvidenceOfBirthType" xmlns="http://data.europa.eu/p4s/" xmlns:sdg="http://data.europa.eu/p4s/" xmlns:cv="http://data.europa.eu/m8g/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfBirth_v6.7.xsd ">
+<Evidence xsi:type="sdg:EvidenceOfBirthType"
+    xmlns="http://data.europa.eu/p4s/"
+    xmlns:sdg="http://data.europa.eu/p4s/"
+    xmlns:cv="http://data.europa.eu/m8g/xsd"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfBirth_v6.8.xsd">
   <sdg:AttributeSet>
-    <sdg:Attribute name="IssuingDate" type="xs:date">2025-07-15</sdg:Attribute>
-    <sdg:Attribute name="IssuingAuthority" xml:lang="FR" type="xs:string">Département Affaires citoyennes de la Ville de Bruxelles</sdg:Attribute>
+    <sdg:Attribute name="IssuingDate" type="xsd:date">2025-07-15</sdg:Attribute>
+    <sdg:Attribute name="IssuingAuthority" type="xsd:string" xml:lang="fr">Département Affaires citoyennes de la Ville de Bruxelles</sdg:Attribute>
   </sdg:AttributeSet>
   <cv:IsAbout xsi:type="sdg:PersonWithDateOfBirthType">
     <cv:IdentifierPerson xsi:type="sdg:IdentifierType">
@@ -10,20 +16,20 @@
       <cv:Notation>1234567</cv:Notation>
       <cv:SchemaAgency>Agency ID</cv:SchemaAgency>
     </cv:IdentifierPerson>
-    <cv:FamilyName>Magritte</cv:FamilyName>
-    <cv:GivenName>René François Ghislain</cv:GivenName>
-    <cv:DateOfBirth>1898-11-30</cv:DateOfBirth>
+    <cv:FamilyName xml:lang="fr">Magritte</cv:FamilyName>
+    <cv:GivenName xml:lang="fr">René François Ghislain</cv:GivenName>
+    <cv:DateOfBirth>1898-11-21</cv:DateOfBirth>
   </cv:IsAbout>
   <sdg:Birth>
     <sdg:AttributeSet>
-      <sdg:Attribute name="TimeOfBirth" type="xs:time">09:00:00</sdg:Attribute>
-      <sdg:Attribute name="FamilyNameAtBirth" xml:lang="FR" type="xs:string">Magritte</sdg:Attribute>
+      <sdg:Attribute name="TimeOfBirth" type="xsd:time">09:00:00</sdg:Attribute>
+      <sdg:Attribute name="FamilyNameAtBirth" xml:lang="fr">Magritte</sdg:Attribute>
     </sdg:AttributeSet>
     <cv:CountryOfBirth xsi:type="sdg:LocationType">
-      <cv:GeographicName>BE</cv:GeographicName>
+      <cv:GeographicName xml:lang="fr">Belgique</cv:GeographicName>
     </cv:CountryOfBirth>
     <cv:PlaceOfBirth xsi:type="sdg:LocationType">
-      <cv:GeographicName xml:lang="NL">Brussel</cv:GeographicName>
+      <cv:GeographicName xml:lang="nl">Brussel</cv:GeographicName>
     </cv:PlaceOfBirth>
     <cv:Sex>MALE</cv:Sex>
   </sdg:Birth>
