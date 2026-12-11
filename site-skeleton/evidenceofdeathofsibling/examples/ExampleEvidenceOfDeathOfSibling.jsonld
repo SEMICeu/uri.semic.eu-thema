@@ -72,7 +72,7 @@
       "@type": "Person",
       "foaf:givenName": { "@language": "fr", "@value": "Serge" },
       "foaf:familyName": { "@language": "fr", "@value": "Magritte" },
-      "cv:birthDate": { "@type": "cv:GenericDate", "@value": "1927-11-30" },
+      "cv:birthDate": { "@type": "cv:GenericDate", "@value": "1900-11-30" },
       "sdg:died": { "@id": "ex:death1" }
     },
     {

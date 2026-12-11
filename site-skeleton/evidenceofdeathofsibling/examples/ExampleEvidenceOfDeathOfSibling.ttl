@@ -43,7 +43,7 @@ ex:identifier1 dct:issued "2025-05-18"^^xsd:date ;
 
 ex:person2 foaf:givenName "Serge"@fr ;
 	foaf:familyName "Magritte"@fr ;
-	cv:birthDate "1927-11-30"^^cv:GenericDate ;
+	cv:birthDate "1900-11-30"^^cv:GenericDate ;
 	sdg:died ex:death1 ;
 	a person:Person .
 

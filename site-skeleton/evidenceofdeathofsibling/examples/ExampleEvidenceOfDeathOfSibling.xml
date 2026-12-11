@@ -26,7 +26,7 @@
   <cv:IsAbout xsi:type="sdg:PersonWithSiblingType" id="person2">
     <cv:FamilyName xml:lang="fr">Magritte</cv:FamilyName>
     <cv:GivenName xml:lang="fr">Serge</cv:GivenName>
-    <cv:DateOfBirth>1927-11-30</cv:DateOfBirth>
+    <cv:DateOfBirth>1900-11-30</cv:DateOfBirth>
     <sdg:Died ref="death1"/>
   </cv:IsAbout>
   <sdg:Death id="death1">
