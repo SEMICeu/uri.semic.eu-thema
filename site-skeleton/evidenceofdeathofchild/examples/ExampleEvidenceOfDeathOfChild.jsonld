@@ -1,136 +1,116 @@
 {
   "@context": [
-  "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfDeathOfChild/releases/0.0.1/context/evidenceofdeathofchild.jsonld",
-  {
-    "cv": "http://data.europa.eu/m8g/",
-    "dct": "http://purl.org/dc/terms/",
-    "ex" : "http://example.com/",
-    "foaf": "http://xmlns.com/foaf/0.1/",
-    "locn": "http://www.w3.org/ns/locn#",
-    "person": "http://www.w3.org/ns/person#",
-    "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
-    "sdg": "http://data.europa.eu/p4s/",
-    "skos": "http://www.w3.org/2004/02/skos/core#",
-    "time": "http://www.w3.org/2006/time#",    
-    "xsd" : "http://www.w3.org/2001/XMLSchema#"
-  }],
+    "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfDeathOfChild/releases/0.0.2/context/evidenceofdeathofchild.jsonld",
+    {
+      "adms": "http://www.w3.org/ns/adms#",
+      "cv": "http://data.europa.eu/m8g/",
+      "dct": "http://purl.org/dc/terms/",
+      "ex": "http://example.com/",
+      "foaf": "http://xmlns.com/foaf/0.1/",
+      "locn": "http://www.w3.org/ns/locn#",
+      "person": "http://www.w3.org/ns/person#",
+      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "sdg": "http://data.europa.eu/p4s/",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "dct:type": { "@type": "@id" },
+      "dct:language": { "@type": "@id" }
+    }
+  ],
   "@graph": [
     {
-     "@id": "ex:evidenceofdeathofchild1",
-     "@type" : "EvidenceOfDeathOfChild",
-     "sdg:hasAttributeSet" : {
-       "@id": "ex:attributeSet1"
-     },
-     "dct:subject" : {
-       "@id": "ex:person1"
-     },
-     "sdg:hasDeath" : {
-       "@id": "ex:death1"
-     }
+      "@id": "ex:evidenceofdeathofchild1",
+      "@type": "EvidenceOfDeathOfChild",
+      "sdg:hasAttributeSet": { "@id": "ex:attributeSet1" },
+      "dct:subject": [
+        { "@id": "ex:person1" },
+        { "@id": "ex:person2" }
+      ],
+      "sdg:proves": { "@id": "ex:death1" }
     },
     {
-     "@id": "ex:attributeSet1",
-     "@type": "AttributeSet",
-     "sdg:hasAttribute" : [
-       {
-       "@id": "ex:attribute1"
-       },
-       {
-       "@id": "ex:attribute2"
-       }]
+      "@id": "ex:attributeSet1",
+      "@type": "AttributeSet",
+      "sdg:hasAttribute": [
+        { "@id": "ex:attribute1" },
+        { "@id": "ex:attribute2" }
+      ]
     },
     {
-     "@id": "ex:attribute1",
-     "@type": "Attribute",
-     "sdg:issuingDate": {"@type": "xsd:date", "@value": "2025-07-15"} 
+      "@id": "ex:attribute1",
+      "@type": "Attribute",
+      "rdfs:label": "IssuingDate",
+      "dct:type": "xsd:date",
+      "rdf:value": "2025-07-15"
     },
     {
-     "@id": "ex:attribute2",
-     "@type": "Attribute",
-     "sdg:issuingAuthority" : {"@value": "Département Affaires citoyennes de la Ville de Bruxelles", "@language": "fr"}
+      "@id": "ex:attribute2",
+      "@type": "Attribute",
+      "rdfs:label": "IssuingAuthority",
+      "dct:language": "http://publications.europa.eu/resource/authority/language/FRA",
+      "rdf:value": "Département Affaires citoyennes de la Ville de Bruxelles"
     },
     {
-     "@id": "ex:person1",
-     "@type": "Person",
-     "givenName" : {
-       "@language": "fr",
-       "@value": "René François Ghislain"
-     },
-     "familyName" : {
-       "@language": "fr",
-       "@value": "Magritte"
-     },
-     "dateOfBirth" : {
-       "@type": "cv:genericDate",
-       "@value": "1898-11-30"
-     },
-     "hasChild" : [
-       {
-       "@id": "ex:person2"
-       }]
+      "@id": "ex:person1",
+      "@type": "Person",
+      "foaf:givenName": { "@language": "fr", "@value": "René François Ghislain" },
+      "foaf:familyName": { "@language": "fr", "@value": "Magritte" },
+      "cv:birthDate": { "@type": "cv:GenericDate", "@value": "1898-11-21" },
+      "sdg:hasChild": { "@id": "ex:person2" },
+      "adms:identifier": { "@id": "ex:identifier1" }
     },
     {
-     "@id": "ex:person2",
-     "@type": "Person",
-     "givenName" : {
-       "@language": "fr",
-       "@value": "Serge"
-     },
-     "familyName" : {
-       "@language": "fr",
-       "@value": "Magritte"
-     },
-     "dateOfBirth" : {
-       "@type": "cv:genericDate",
-       "@value": "1927-11-30"
-     }
+      "@id": "ex:identifier1",
+      "@type": "adms:Identifier",
+      "dct:issued": { "@value": "2025-05-18", "@type": "xsd:date" },
+      "skos:notation": "1234567",
+      "adms:schemaAgency": "Agency ID"
     },
     {
-     "@id": "ex:death1",
-     "@type": "Death",
-     "countryOfDeath" : {
-       "@id": "ex:location1"
-     },
-     "placeOfDeath" : {
-       "@id": "ex:location2"
-     },
-     "hasAttributeSet" : {
-       "@id": "ex:attributeSet2"
-     }
+      "@id": "ex:person2",
+      "@type": "Person",
+      "foaf:givenName": { "@language": "fr", "@value": "Serge" },
+      "foaf:familyName": { "@language": "fr", "@value": "Magritte" },
+      "cv:birthDate": { "@type": "cv:GenericDate", "@value": "1927-11-30" },
+      "sdg:died": { "@id": "ex:death1" }
     },
     {
-     "@id": "ex:attributeSet2",
-     "@type": "AttributeSet",
-     "hasAttribute" : [
-       {
-       "@id": "ex:attribute3"
-       }]
+      "@id": "ex:death1",
+      "@type": "Death",
+      "person:countryOfDeath": { "@id": "ex:location1" },
+      "person:placeOfDeath": { "@id": "ex:location2" },
+      "sdg:hasAttributeSet": { "@id": "ex:attributeSet2" }
     },
     {
-     "@id": "ex:attribute3",
-     "@type": "Attribute",
-     "rdfs:label": "TimeOfDeath",
-     "rdf:value" : {
-       "@value" : "09:00:00",
-       "@type": "xsd:time"
-     }
+      "@id": "ex:attributeSet2",
+      "@type": "AttributeSet",
+      "sdg:hasAttribute": [
+        { "@id": "ex:attribute3" }
+      ]
     },
     {
-     "@id": "ex:location1",
-     "@type": "Location",
-     "geographicName" : {
-       "@language": "fr",
-       "@value": "BE"
-     }
+      "@id": "ex:attribute3",
+      "@type": "Attribute",
+      "rdfs:label": "TimeOfDeath",
+      "dct:type": "xsd:time",
+      "rdf:value": "09:00:00"
     },
     {
-     "@id": "ex:location2",
-     "@type": "Location",
-     "geographicName" : {
-       "@language": "nl",
-       "@value": "Brussel"
-     }
+      "@id": "ex:location1",
+      "@type": "Location",
+      "locn:geographicName": { "@language": "fr", "@value": "Belgique" }
+    },
+    {
+      "@id": "ex:location2",
+      "@type": "Location",
+      "locn:geographicName": { "@language": "nl", "@value": "Brussel" }
+    },
+    { "@id": "xsd:date", "@type": "rdfs:Datatype" },
+    { "@id": "xsd:time", "@type": "rdfs:Datatype" },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/language/FRA",
+      "@type": "skos:Concept"
     }
   ]
 }
