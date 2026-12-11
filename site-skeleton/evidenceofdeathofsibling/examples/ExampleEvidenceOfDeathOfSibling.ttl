@@ -1,3 +1,4 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cv: <http://data.europa.eu/m8g/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
@@ -10,37 +11,45 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-#to be done properly still
-
 ex:evidenceofdeathofsibling1 sdg:hasAttributeSet ex:attributeSet1 ;
-	dct:subject ex:person1 ;
-	sdg:hasDeath ex:death1 ;
+	dct:subject ex:person1, ex:person2 ;
+	sdg:proves ex:death1 ;
 	a sdg:EvidenceOfDeathOfSibling .
 
 ex:attributeSet1 sdg:hasAttribute ex:attribute1, ex:attribute2 ;
 	a sdg:AttributeSet .
 
 ex:attribute1 rdfs:label "IssuingDate" ;
-	rdf:value "2025-07-15"^^xsd:date ;
+	dct:type xsd:date ;
+	rdf:value "2025-07-15" ;
 	a sdg:Attribute .
 
 ex:attribute2 rdfs:label "IssuingAuthority" ;
-	rdf:value "Département Affaires citoyennes de la Ville de Bruxelles"@fr ;
+	dct:language <http://publications.europa.eu/resource/authority/language/FRA> ;
+	rdf:value "Département Affaires citoyennes de la Ville de Bruxelles" ;
 	a sdg:Attribute .
 
 ex:person1 foaf:givenName "René François Ghislain"@fr ;
 	foaf:familyName "Magritte"@fr ;
-	cv:birthDate "1898-11-30"^^cv:genericDate ;
+	cv:birthDate "1898-11-21"^^cv:GenericDate ;
 	sdg:hasSibling ex:person2 ;
+	adms:identifier ex:identifier1 ;
 	a person:Person .
+
+ex:identifier1 dct:issued "2025-05-18"^^xsd:date ;
+	skos:notation "1234567" ;
+	adms:schemaAgency "Agency ID" ;
+	a adms:Identifier .
 
 ex:person2 foaf:givenName "Serge"@fr ;
 	foaf:familyName "Magritte"@fr ;
-	cv:birthDate "1927-11-30"^^cv:genericDate ;
+	cv:birthDate "1927-11-30"^^cv:GenericDate ;
+	sdg:died ex:death1 ;
 	a person:Person .
 
-ex:death1 person:countryOfDeath ex:location1 ;
-	person:placeOfDeath ex:location2 ;
+ex:death1 cv:deathDate "1998-11-21"^^cv:GenericDate ;
+	person:placeOfDeath ex:location1 ;
+	person:countryOfDeath ex:location3 ;
 	sdg:hasAttributeSet ex:attributeSet2 ;
 	a sdg:Death .
 
@@ -48,11 +57,19 @@ ex:attributeSet2 sdg:hasAttribute ex:attribute3 ;
 	a sdg:AttributeSet .
 
 ex:attribute3 rdfs:label "TimeOfDeath" ;
-	rdf:value "09:00:00"^^xsd:time ;
+	dct:type xsd:time ;
+	rdf:value "09:00:00" ;
 	a sdg:Attribute .
 
-ex:location1 locn:geographicName "BE"@fr ;
+ex:location1 locn:geographicName "Brussel"@nl ;
 	a dct:Location .
 
-ex:location2 locn:geographicName "Brussel"@nl ;
+ex:location3 locn:geographicName "Belgique"@fr ;
 	a dct:Location .
+
+xsd:date a rdfs:Datatype .
+
+xsd:time a rdfs:Datatype .
+
+<http://publications.europa.eu/resource/authority/language/FRA> a skos:Concept .
+

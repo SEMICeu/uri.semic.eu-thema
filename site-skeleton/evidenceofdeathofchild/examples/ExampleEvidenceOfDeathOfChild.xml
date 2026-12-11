@@ -5,7 +5,7 @@
     xmlns:cv="http://data.europa.eu/m8g/xsd"
     xmlns:xsd="http://www.w3.org/2001/XMLSchema"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfDeathOfChild_v6.8.xsd">
+    xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfDeathOfChild_v0.0.2.xsd">
   <sdg:AttributeSet>
     <sdg:Attribute name="IssuingDate" type="xsd:date">2025-07-15</sdg:Attribute>
     <sdg:Attribute name="IssuingAuthority" xml:lang="fr">Département Affaires citoyennes de la Ville de Bruxelles</sdg:Attribute>
