@@ -922,12 +922,14 @@ The properties are indicated as <it>mandatory, recommended, optional</it> and <i
 <h2>Acknowledgments</h2>
 
 The editors gratefully acknowledge the contributions made to this document by all members of the working group, 
-in particular the FLUID-AI4EOSC project (Grant agreement number 101292610).
+in particular the <a href="https://fluid.ai4eosc.eu/">FLUID-AI4EOSC project</a> (Grant agreement number 101292610).
+<br/><br/>
 
 This work was elaborated by a Working Group under SEMIC by Interoperable Europe.
 Interoperable Europe of the European Commission was represented by Anastasia Sofou.
+<br/><br/>
 
-Past and current contributors are :
+Past and current contributors are :<br/>
 {% for role, contributors in contributors | groupby("role") %}
 {% if role == "C" %}
      {% set pure_contributors = contributors|sort(attribute='last_name') %}
