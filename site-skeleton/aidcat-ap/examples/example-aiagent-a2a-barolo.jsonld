@@ -87,8 +87,19 @@
       "@type": "File",
       "File.id": "barolo-supplier-agent-card",
       "File.title": "A2A Agent Card of the AgentCon demo wine supplier",
-      "File.format": "http://example.com/format/a2a-agent-card+json",
-      "File.url": "https://agents.slim.outshift.io/agentcon/barolo-supplier/.well-known/agent-card.json"
+      "File.format": "http://publications.europa.eu/resource/authority/file-type/JSON",
+      "File.url": "https://agents.slim.outshift.io/agentcon/barolo-supplier/.well-known/agent-card.json",
+      "File.conformsTo": "https://a2a-protocol.org/latest/specification/",
+      "File.checksum": "http://example.com/Checksum/barolo-agent-card"
+    },
+    {
+      "@id": "http://example.com/Checksum/barolo-agent-card",
+      "@type": "Checksum",
+      "Checksum.algorithm": "spdx:checksumAlgorithm_sha256",
+      "Checksum.checksumValue": {
+        "@value": "a5957e051a6677ea6f35ab1ae65b4c5aef6afdd60c0961d7f70de6d34814ce2e",
+        "@type": "xsd:hexBinary"
+      }
     },
     {
       "@id": "http://example.com/Capability/streaming",
@@ -132,10 +143,6 @@
     },
     {
       "@id": "http://example.com/oasf/1.0.0/domains/retail_and_ecommerce/order_fulfillment",
-      "@type": "Concept"
-    },
-    {
-      "@id": "http://example.com/format/a2a-agent-card+json",
       "@type": "Concept"
     },
     {

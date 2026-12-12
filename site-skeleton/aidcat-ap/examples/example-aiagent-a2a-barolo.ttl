@@ -54,9 +54,15 @@
 
 <http://example.com/File/barolo-agent-card> dct:identifier "barolo-supplier-agent-card" ;
 	dct:title "A2A Agent Card of the AgentCon demo wine supplier" ;
-	dct:format <http://example.com/format/a2a-agent-card+json> ;
+	dct:format <http://publications.europa.eu/resource/authority/file-type/JSON> ;
 	it6:url <https://agents.slim.outshift.io/agentcon/barolo-supplier/.well-known/agent-card.json> ;
+	dct:conformsTo <https://a2a-protocol.org/latest/specification/> ;
+	spdx:checksum <http://example.com/Checksum/barolo-agent-card> ;
 	a it6:File .
+
+<http://example.com/Checksum/barolo-agent-card> spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+	spdx:checksumValue "a5957e051a6677ea6f35ab1ae65b4c5aef6afdd60c0961d7f70de6d34814ce2e"^^xsd:hexBinary ;
+	a spdx:Checksum .
 
 <http://example.com/Capability/streaming> dct:title "Streaming" ;
 	a it6:Capability .
@@ -83,7 +89,5 @@
 <http://example.com/oasf/1.0.0/domains/retail_and_ecommerce/online_retail> a skos:Concept .
 
 <http://example.com/oasf/1.0.0/domains/retail_and_ecommerce/order_fulfillment> a skos:Concept .
-
-<http://example.com/format/a2a-agent-card+json> a skos:Concept .
 
 <http://example.com/oasf/1.0.0/domains/retail_and_ecommerce/inventory_management> a skos:Concept .
