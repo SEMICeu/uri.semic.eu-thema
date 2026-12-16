@@ -12,24 +12,28 @@
 
 ex:evidenceofnationality1 sdg:hasAttributeSet ex:attributeSet1 ;
 	dct:subject ex:person1 ;
-	sdg:hasNationality ex:nationality1 ;
+	sdg:proves ex:nationality1 ;
 	a sdg:EvidenceOfNationality .
 
 ex:attributeSet1 sdg:hasAttribute ex:attribute1, ex:attribute2 ;
 	a sdg:AttributeSet .
 
 ex:attribute1 rdfs:label "IssuingDate" ;
-	rdf:value "2025-04-12"^^xsd:date ;
+	dct:type xsd:date ;
+	rdf:value "2025-04-12" ;
 	a sdg:Attribute .
 
 ex:attribute2 rdfs:label "IssuingAuthority" ;
-	rdf:value "Dienst Burgerzaken van de Gemeente Amsterdam"@nl ;
+	dct:type xsd:string ;
+	dct:language <http://publications.europa.eu/resource/authority/language/NLD> ;
+	rdf:value "Dienst Burgerzaken van de Gemeente Amsterdam" ;
 	a sdg:Attribute .
 
 ex:person1 foaf:givenName "Pieter"@nl ;
 	foaf:familyName "De Vries"@nl ;
-	cv:birthDate "1985-09-23"^^cv:genericDate ;
+	cv:birthDate "1985-09-23"^^cv:GenericDate ;
 	adms:identifier ex:identifier1 ;
+	sdg:hasNationality ex:nationality1 ;
 	a person:Person .
 
 ex:nationality1 sdg:hasJurisdiction ex:jurisdiction1 ;
@@ -38,7 +42,13 @@ ex:nationality1 sdg:hasJurisdiction ex:jurisdiction1 ;
 ex:jurisdiction1 rdfs:label "Koninkrijk der Nederlanden"@nl ;
 	a dct:Jurisdiction .
 
-ex:identifier1 dct:issued "2025-05-18"^^xsd:date ;
+ex:identifier1 dct:issued "2005-05-18"^^xsd:date ;
 	skos:notation "1234567" ;
 	adms:schemaAgency "Agency ID" ;
 	a adms:Identifier .
+
+<http://publications.europa.eu/resource/authority/language/NLD> a skos:Concept .
+
+xsd:date a rdfs:Datatype .
+
+xsd:string a rdfs:Datatype .
