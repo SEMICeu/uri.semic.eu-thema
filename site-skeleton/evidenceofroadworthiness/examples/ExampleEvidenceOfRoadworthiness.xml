@@ -1,22 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Evidence xsi:type="sdg:EvidenceOfRoadworthinessType" xmlns="http://data.europa.eu/p4s/" xmlns:sdg="http://data.europa.eu/p4s/" xmlns:cv="http://data.europa.eu/m8g/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfRoadworthiness_v0.3.xsd ">
+<Evidence xsi:type="sdg:EvidenceOfRoadworthinessType"
+          xmlns="http://data.europa.eu/p4s/"
+          xmlns:sdg="http://data.europa.eu/p4s/"
+          xmlns:cv="http://data.europa.eu/m8g/xsd"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfRoadworthiness_v0.0.4.xsd">
   <sdg:AttributeSet>
-    <sdg:Attribute name="IssuingDate" type="xs:date">2026-03-18</sdg:Attribute>
-    <sdg:Attribute name="IssuingAuthority" xml:lang="EN" type="xs:string">Department of Transport</sdg:Attribute>
+    <sdg:Attribute name="IssuingDate" type="xsd:date">2026-03-05</sdg:Attribute>
+    <sdg:Attribute name="IssuingAuthority" xml:lang="it">Motorizzazione Civile di Roma</sdg:Attribute>
   </sdg:AttributeSet>
-  <cv:IsAbout xsi:type="sdg:RoadVehicleType">
+  <!-- vehicle -->
+  <cv:IsAbout xsi:type="sdg:RoadVehicleType" id="roadvehicle1">
     <sdg:CountrySymbolStateRegistration>I</sdg:CountrySymbolStateRegistration>
-    <sdg:RegistrationPlateNumber>XY-AAA-XY</sdg:RegistrationPlateNumber>
-    <sdg:VehicleCategory>C1</sdg:VehicleCategory>
+    <sdg:RegistrationPlateNumber>AB123CD</sdg:RegistrationPlateNumber>
+    <sdg:VehicleCategory>N2</sdg:VehicleCategory>
     <sdg:VehicleIdentificationNumber>1GB4WLE72NF599922</sdg:VehicleIdentificationNumber>
+    <sdg:HasCheck ref="check1"/>
   </cv:IsAbout>
-  <sdg:Check>
+  <!-- check -->
+  <sdg:Check id="check1">
+    <sdg:AttributeSet>
+      <sdg:Attribute name="ResultOfRoadworthinessTest" xml:lang="en">Pass</sdg:Attribute>
+    </sdg:AttributeSet>
     <sdg:DateOfExpiryRoadworthinessTest>2028-03-05T09:00:00</sdg:DateOfExpiryRoadworthinessTest>
     <sdg:DateRoadworthinessTest>2026-03-05T09:00:00</sdg:DateRoadworthinessTest>
     <sdg:OdometerReadingAtTimeOfTheCheck>15000</sdg:OdometerReadingAtTimeOfTheCheck>
     <sdg:PlaceOfRoadworthinessTest>ITA</sdg:PlaceOfRoadworthinessTest>
     <sdg:Publisher>
-      <cv:LegalName>OOTS Garage</cv:LegalName>
+      <cv:LegalName xml:lang="it">Centro Revisioni Roma Est</cv:LegalName>
     </sdg:Publisher>
   </sdg:Check>
 </Evidence>
