@@ -178,7 +178,7 @@ This section offers a condensed tabular overview of the requirements mapping fro
 
 							<tr>
 								<td>country symbol of the State of registration</td>
-                                <td>/xs:schema/xs:complexType[@name="AVIVehicleMileageDataType"]/xs:sequence[1]/xs:element[@name="MileageRecordings"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="MileageRecording"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="MileageRecordingCountryCode"]</td>
+                                <td>/xs:schema/xs:element[@name="AVIResponse"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="Body"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehicleCountries"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehicleCountry"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehReplyingCountryCode"]</td>
 								<td></td>
 							</tr>
 
@@ -192,11 +192,11 @@ This section offers a condensed tabular overview of the requirements mapping fro
 								<td>odometer reading at the time of the roadworthiness test (if available)</td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleMileageDataType"]/xs:sequence[1]/xs:element[@name="MileageRecordings"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="MileageRecording"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="Mileage"]</td>
 								<td></td>
-							</tr>
+							</tr> 
 
 							<tr>
 								<td>identified deficiencies and their level of severity</td>
-                                <td>/xs:schema/xs:complexType[@name="AVIVehicleRegistrationDataType"]/xs:sequence[1]/xs:element[@name="Remarks"]</td>
+                                <td>/xs:schema/xs:complexType[@name="AVIVehicleRegistrationDataType"]/xs:sequence[1]/xs:element[@name="VehRemarks"]</td>
 								<td>"Remarks" could contain the information, but does not necessarily contain multiple string fields.</td>
 							</tr>
 							
