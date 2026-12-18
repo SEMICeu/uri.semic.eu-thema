@@ -1,9 +1,8 @@
 {
   "@context": [
-    "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfRoadworthiness/releases/0.0.2/context/evidenceofroadworthiness.jsonld",
+    "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfRoadworthiness/releases/0.0.4/context/evidenceofroadworthiness.jsonld",
     {
       "auto-vc": "https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/",
-      "cv": "http://data.europa.eu/m8g/",
       "dct": "http://purl.org/dc/terms/",
       "ex": "http://example.com/",
       "legal": "http://www.w3.org/ns/legal#",
@@ -11,93 +10,96 @@
       "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
       "sdg": "http://data.europa.eu/p4s/",
       "skos": "http://www.w3.org/2004/02/skos/core#",
-      "xsd": "http://www.w3.org/2001/XMLSchema#"
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "dct:type": { "@type": "@id" },
+      "dct:language": { "@type": "@id" }
     }
   ],
   "@graph": [
     {
-      "@id": "ex:evidenceof1",
+      "@id": "ex:evidenceofroadworthiness1",
       "@type": "EvidenceOfRoadworthiness",
-      "sdg:hasAttributeSet": {
-        "@id": "ex:attributeSet1"
-      },
-      "dct:subject": {
-        "@id": "ex:roadvehicle1"
-      },
-      "dct:requires": {
-        "@id": "ex:check1"
-      }
+      "sdg:hasAttributeSet": { "@id": "ex:attributeSet1" },
+      "dct:subject": { "@id": "ex:roadvehicle1" },
+      "sdg:proves": { "@id": "ex:check1" }
     },
     {
-     "@id": "ex:attributeSet1",
-     "@type": "AttributeSet",
-     "sdg:hasAttribute" : [
-       {
-       "@id": "ex:attribute1"
-       },
-       {
-       "@id": "ex:attribute2"
-       }]                          
+      "@id": "ex:attributeSet1",
+      "@type": "AttributeSet",
+      "sdg:hasAttribute": [
+        { "@id": "ex:attribute1" },
+        { "@id": "ex:attribute2" }
+      ]
     },
     {
-     "@id": "ex:attribute1",
-     "@type": "Attribute",
-     "rdfs:label": "IssuingDate",
-     "rdf:value" : {
-       "@value" : "2025-07-15",
-       "@type": "xsd:date"
-     }
+      "@id": "ex:attribute1",
+      "@type": "Attribute",
+      "rdfs:label": "IssuingDate",
+      "dct:type": "xsd:date",
+      "rdf:value": "2026-03-05"
     },
     {
-     "@id": "ex:attribute2",
-     "@type": "Attribute",
-     "rdfs:label": "IssuingAuthority",
-     "rdf:value" : {
-       "@language" : "fr",
-       "@value" : "Département Affaires citoyennes de la Ville de Bruxelles"
-     }
+      "@id": "ex:attribute2",
+      "@type": "Attribute",
+      "rdfs:label": "IssuingAuthority",
+      "dct:language": "http://publications.europa.eu/resource/authority/language/ITA",
+      "rdf:value": "Motorizzazione Civile di Roma"
     },
     {
       "@id": "ex:roadvehicle1",
       "@type": "RoadVehicle",
       "sdg:countrySymbolStateRegistration": {
-        "@id": "ex:I"
+        "@id": "ex:I",
+        "@type": "skos:Concept"
       },
-      "sdg:registrationPlateNumber": "XY-AAA-XY",
+      "sdg:registrationPlateNumber": "AB123CD",
       "sdg:vehicleCategory": {
-        "@id": "ex:N2"
+        "@id": "ex:N2",
+        "@type": "skos:Concept"
       },
-      "auto-vc:vehicleIdentificationNumber": "1GB4WLE72NF599922"
+      "auto-vc:vehicleIdentificationNumber": "1GB4WLE72NF599922",
+      "sdg:hasCheck": { "@id": "ex:check1" }
     },
     {
       "@id": "ex:check1",
       "@type": "Check",
-      "auto-vc:validFrom": {
-        "@type": "xsd:dateTime",
-        "@value": "2026-03-05T09:00:00"
+      "auto-vc:validFrom": { "@type": "xsd:dateTime", "@value": "2026-03-05T09:00:00" },
+      "auto-vc:validThrough": { "@type": "xsd:dateTime", "@value": "2028-03-05T09:00:00" },
+      "sdg:odometerReading": { "@type": "xsd:nonNegativeInteger", "@value": "15000" },
+      "sdg:placeRoadworthinessTest": {
+        "@id": "http://publications.europa.eu/resource/authority/country/ITA",
+        "@type": "skos:Concept"
       },
-      "auto-vc:validThrough": {
-        "@type": "xsd:dateTime",
-        "@value": "2028-03-05T09:00:00"
-      },
-      "sdg:odometerReading": {
-        "@type": "xsd:nonNegativeInteger",
-        "@value": "15000"
-      },
-      "sdg:placeRoadWorthinessTest": {
-        "@id": "http://publications.europa.eu/resource/authority/country/ITA"
-      },
-      "dct:publisher": {
-        "@id": "ex:publisher1"
-      }
+      "dct:publisher": { "@id": "ex:publisher1" },
+      "sdg:hasAttributeSet": { "@id": "ex:attributeSet2" }
+    },
+    {
+      "@id": "ex:attributeSet2",
+      "@type": "AttributeSet",
+      "sdg:hasAttribute": [
+        { "@id": "ex:attribute3" }
+      ]
+    },
+    {
+      "@id": "ex:attribute3",
+      "@type": "Attribute",
+      "rdfs:label": "ResultOfRoadworthinessTest",
+      "dct:language": "http://publications.europa.eu/resource/authority/language/ENG",
+      "rdf:value": "Pass"
     },
     {
       "@id": "ex:publisher1",
       "@type": "LegalEntity",
-      "legal:legalName": {
-        "@value": "OOTS Garage",
-        "@language": "en"
-      }
+      "legal:legalName": { "@language": "it", "@value": "Centro Revisioni Roma Est" }
+    },
+    { "@id": "xsd:date", "@type": "rdfs:Datatype" },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/language/ITA",
+      "@type": "skos:Concept"
+    },
+    {
+      "@id": "http://publications.europa.eu/resource/authority/language/ENG",
+      "@type": "skos:Concept"
     }
   ]
 }
