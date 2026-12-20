@@ -2,9 +2,11 @@
   "@context": [
     "https://semiceu.github.io/uri.semic.eu-generated/OOTS/EvidenceOfRoadworthiness/releases/0.0.4/context/evidenceofroadworthiness.jsonld",
     {
+      "adms": "http://www.w3.org/ns/adms#",
       "auto-vc": "https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/",
       "dct": "http://purl.org/dc/terms/",
       "ex": "http://example.com/",
+      "foaf": "http://xmlns.com/foaf/0.1/",
       "legal": "http://www.w3.org/ns/legal#",
       "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
       "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -70,35 +72,50 @@
         "@id": "http://publications.europa.eu/resource/authority/country/ITA",
         "@type": "skos:Concept"
       },
-      "dct:publisher": { "@id": "ex:publisher1" },
-      "sdg:hasAttributeSet": { "@id": "ex:attributeSet2" }
+      "sdg:resultRoadworthinessTest": { "@id": "ex:Passed" },
+      "sdg:hasDeficiency": [
+        { "@id": "ex:deficiency1" }
+      ],
+      "sdg:inspector": { "@id": "ex:inspector1" },
+      "dct:publisher": { "@id": "ex:publisher1" }
     },
     {
-      "@id": "ex:attributeSet2",
-      "@type": "AttributeSet",
-      "sdg:hasAttribute": [
-        { "@id": "ex:attribute3" }
-      ]
+      "@id": "ex:deficiency1",
+      "@type": "Deficiency",
+      "dct:description": { "@language": "en", "@value": "Dipped-beam headlamp aim slightly outside the limits" },
+      "sdg:levelOfSeverity": { "@id": "ex:minor" }
     },
     {
-      "@id": "ex:attribute3",
-      "@type": "Attribute",
-      "rdfs:label": "ResultOfRoadworthinessTest",
-      "dct:language": "http://publications.europa.eu/resource/authority/language/ENG",
-      "rdf:value": "Pass"
+      "@id": "ex:inspector1",
+      "@type": "Person",
+      "foaf:givenName": { "@language": "it", "@value": "Marco" },
+      "foaf:familyName": { "@language": "it", "@value": "Rossi" },
+      "adms:identifier": { "@id": "ex:identifier1" }
+    },
+    {
+      "@id": "ex:identifier1",
+      "@type": "Identifier",
+      "skos:notation": "RM-04521",
+      "adms:schemaAgency": "Motorizzazione Civile di Roma"
     },
     {
       "@id": "ex:publisher1",
       "@type": "LegalEntity",
       "legal:legalName": { "@language": "it", "@value": "Centro Revisioni Roma Est" }
     },
+    {
+      "@id": "ex:Passed",
+      "@type": "skos:Concept",
+      "skos:prefLabel": { "@language": "en", "@value": "Passed" }
+    },
+    {
+      "@id": "ex:minor",
+      "@type": "skos:Concept",
+      "skos:prefLabel": { "@language": "en", "@value": "Minor deficiency" }
+    },
     { "@id": "xsd:date", "@type": "rdfs:Datatype" },
     {
       "@id": "http://publications.europa.eu/resource/authority/language/ITA",
-      "@type": "skos:Concept"
-    },
-    {
-      "@id": "http://publications.europa.eu/resource/authority/language/ENG",
       "@type": "skos:Concept"
     }
   ]

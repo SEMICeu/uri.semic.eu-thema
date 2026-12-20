@@ -156,78 +156,97 @@ This section offers a condensed tabular overview of the requirements mapping fro
 
 <table id="table-mapping" class="simple" style="width:100%; table-layout: fixed; word-wrap:break-word;">
 	<thead>
-		<tr><th>Information requirement</th><th>EUCARIS Xpath</th><th>Note</th></tr>
+		<tr><th>Information requirement</th><th>Evidence of Roadworthiness (RDF property / XML element)</th><th>EUCARIS Xpath</th><th>Note</th></tr>
 	</thead>
 	<tbody>
-						
+
 							<tr>
 								<td>Vehicle Identification Number (VIN number or chassis number)</td>
+								<td>Road Vehicle › vehicle identification number (<code>auto-vc:vehicleIdentificationNumber</code>) / <code>sdg:VehicleIdentificationNumber</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleTechnicalDataType"]/xs:sequence[1]/xs:element[@name="VehicleIdentificationNumber"]</td>
 								<td></td>
 							</tr>
-						
+
 							<tr>
 								<td>registration plate number of the vehicle</td>
+								<td>Road Vehicle › registration plate number (<code>sdg:registrationPlateNumber</code>) / <code>sdg:RegistrationPlateNumber</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleRegistrationDataType"]/xs:sequence[1]/xs:element[@name="VehRegistrationNumber"]</td>
 								<td></td>
 							</tr>
 
 							<tr>
+								<td>country symbol of the State of registration</td>
+								<td>Road Vehicle › country symbol of the State of registration (<code>sdg:countrySymbolStateRegistration</code>) / <code>sdg:CountrySymbolStateRegistration</code></td>
+                                <td>/xs:schema/xs:element[@name="AVIResponse"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="Body"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehicleCountries"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehicleCountry"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehReplyingCountryCode"]</td>
+								<td>The replying country is assumed to be the State of registration. The EUCARIS value is a country code; the evidence uses the UNECE distinguishing sign (e.g. I for Italy), so a conversion may be needed.</td>
+							</tr>
+
+							<tr>
 								<td>vehicle category (if available)</td>
+								<td>Road Vehicle › vehicle category (<code>sdg:vehicleCategory</code>) / <code>sdg:VehicleCategory</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleTechnicalDataType"]/xs:sequence[1]/xs:element[@name="VehicleCategoryCode"]</td>
 								<td></td>
 							</tr>
 
 							<tr>
-								<td>country symbol of the State of registration</td>
-                                <td>/xs:schema/xs:element[@name="AVIResponse"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="Body"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehicleCountries"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehicleCountry"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehReplyingCountryCode"]</td>
-								<td></td>
+								<td>place of the roadworthiness test</td>
+								<td>Check › place of roadworthiness test (<code>sdg:placeRoadworthinessTest</code>) / <code>sdg:PlaceOfRoadworthinessTest</code></td>
+                                <td>NA</td>
+								<td>Not identified in the EUCARIS AVI message. The model records the country of the test; the testing centre is given by the publisher.</td>
 							</tr>
 
 							<tr>
-								<td>date of roadworthiness test</td>
+								<td>date of the roadworthiness test</td>
+								<td>Check › date of roadworthiness test (<code>auto-vc:validFrom</code>) / <code>sdg:DateRoadworthinessTest</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleRegistrationDataType"]/xs:sequence[1]/xs:element[@name="VehRoadworthiness"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehRoadworthinessTestDate"]</td>
 								<td></td>
 							</tr>
 
 							<tr>
 								<td>odometer reading at the time of the roadworthiness test (if available)</td>
+								<td>Check › odometer reading at the time of the check (<code>sdg:odometerReading</code>) / <code>sdg:OdometerReadingAtTimeOfTheCheck</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleMileageDataType"]/xs:sequence[1]/xs:element[@name="MileageRecordings"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="MileageRecording"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="Mileage"]</td>
-								<td></td>
-							</tr> 
+								<td>EUCARIS can return several mileage recordings: the one recorded at the date of the roadworthiness test should be used.</td>
+							</tr>
 
 							<tr>
 								<td>identified deficiencies and their level of severity</td>
+								<td>Check › has deficiency (<code>sdg:hasDeficiency</code>) → Deficiency › description (<code>dct:description</code>), level of severity (<code>sdg:levelOfSeverity</code>) / <code>sdg:Deficiency</code> with <code>sdg:Description</code> and <code>sdg:LevelOfSeverity</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleRegistrationDataType"]/xs:sequence[1]/xs:element[@name="VehRemarks"]</td>
-								<td>"Remarks" could contain the information, but does not necessarily contain multiple string fields.</td>
+								<td>"Remarks" could contain the information, but it is a single text field: it can be mapped to the description of one Deficiency, without a level of severity.</td>
 							</tr>
-							
+
 							<tr>
 								<td>result of the roadworthiness test</td>
+								<td>Check › result of roadworthiness test (<code>sdg:resultRoadworthinessTest</code>) / <code>sdg:ResultOfRoadworthinessTest</code></td>
                                 <td>NA</td>
-								<td>Not present in EUCARIS</td>
+								<td>Not present in the EUCARIS AVI message. The EUCARIS overview of periodic technical inspection data elements lists it, with the values Passed, Passed after repair and Failed.</td>
 							</tr>
 
 							<tr>
 								<td>date of the next roadworthiness test or date of expiry of the current roadworthiness certificate (if this information is not provided by other means)</td>
+								<td>Check › date of expiry roadworthiness test (<code>auto-vc:validThrough</code>) / <code>sdg:DateOfExpiryRoadworthinessTest</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleRegistrationDataType"]/xs:sequence[1]/xs:element[@name="VehRoadworthiness"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="VehRoadworthinessTestEndDate"]</td>
-								<td></td>
+								<td>The date should not be used to derive the result of the test: a date for a new test can also be set after a failed test.</td>
 							</tr>
 
 							<tr>
 								<td>name of roadworthiness testing organisation/centre</td>
+								<td>Check › publisher (<code>dct:publisher</code>) → Legal Entity › legal name (<code>legal:legalName</code>) / <code>sdg:Publisher</code> with <code>cv:LegalName</code></td>
                                 <td>/xs:schema/xs:complexType[@name="AVIVehicleMileageDataType"]/xs:sequence[1]/xs:element[@name="MileageRecordings"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="MileageRecording"]/xs:complexType[1]/xs:sequence[1]/xs:element[@name="MileageRecordingOrganisation"]</td>
-								<td></td>
+								<td>The organisation that recorded the mileage is assumed to be the testing centre; this holds only for the recording made at the roadworthiness test.</td>
 							</tr>
 
 							<tr>
 								<td>signature/ identification of the inspector responsible for the roadworthiness test</td>
+								<td>Check › inspector (<code>sdg:inspector</code>) → Person › family name, given name, identifier / <code>sdg:Inspector</code></td>
                                 <td>/xs:schema/xs:complexType[@name="SigningAuthorityGroup"]/xs:sequence[1]/xs:element[@name="NameOfSigner"]</td>
-								<td></td>
+								<td>The signer of the EUCARIS response may not be the inspector who carried out the test.</td>
 							</tr>
-						
+
 	</tbody>
 </table>
+
 </div>
 </section>
 {% endblock %}

@@ -1,6 +1,8 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix auto-vc: <https://spec.edmcouncil.org/auto/ontology/VC/VehicleCore/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix legal: <http://www.w3.org/ns/legal#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -41,26 +43,36 @@ ex:check1 auto-vc:validFrom "2026-03-05T09:00:00"^^xsd:dateTime ;
 	auto-vc:validThrough "2028-03-05T09:00:00"^^xsd:dateTime ;
 	sdg:odometerReading "15000"^^xsd:nonNegativeInteger ;
 	sdg:placeRoadworthinessTest <http://publications.europa.eu/resource/authority/country/ITA> ;
+	sdg:resultRoadworthinessTest ex:Passed ;
+	sdg:hasDeficiency ex:deficiency1 ;
+	sdg:inspector ex:inspector1 ;
 	dct:publisher ex:publisher1 ;
-	sdg:hasAttributeSet ex:attributeSet2 ;
 	a auto-vc:Check .
 
 <http://publications.europa.eu/resource/authority/country/ITA> a skos:Concept .
 
-ex:attributeSet2 sdg:hasAttribute ex:attribute3 ;
-	a sdg:AttributeSet .
+ex:deficiency1 dct:description "Dipped-beam headlamp aim slightly outside the limits"@en ;
+	sdg:levelOfSeverity ex:minor ;
+	a sdg:Deficiency .
 
-ex:attribute3 rdfs:label "ResultOfRoadworthinessTest" ;
-	dct:language <http://publications.europa.eu/resource/authority/language/ENG> ;
-	rdf:value "Pass" ;
-	a sdg:Attribute .
+ex:inspector1 foaf:givenName "Marco"@it ;
+	foaf:familyName "Rossi"@it ;
+	adms:identifier ex:identifier1 ;
+	a <http://www.w3.org/ns/person#Person> .
+
+ex:identifier1 skos:notation "RM-04521" ;
+	adms:schemaAgency "Motorizzazione Civile di Roma" ;
+	a adms:Identifier .
 
 ex:publisher1 legal:legalName "Centro Revisioni Roma Est"@it ;
 	a legal:LegalEntity .
 
+ex:Passed skos:prefLabel "Passed"@en ;
+	a skos:Concept .
+
+ex:minor skos:prefLabel "Minor deficiency"@en ;
+	a skos:Concept .
+
 xsd:date a rdfs:Datatype .
 
 <http://publications.europa.eu/resource/authority/language/ITA> a skos:Concept .
-
-<http://publications.europa.eu/resource/authority/language/ENG> a skos:Concept .
-
