@@ -23,7 +23,7 @@
     <sdg:DateOfExpiryRoadworthinessTest>2028-03-05T09:00:00</sdg:DateOfExpiryRoadworthinessTest>
     <sdg:DateRoadworthinessTest>2026-03-05T09:00:00</sdg:DateRoadworthinessTest>
     <sdg:Deficiency>
-      <sdg:Description xml:lang="en">Dipped-beam headlamp aim slightly outside the limits</sdg:Description>
+      <cv:Description xml:lang="en">Dipped-beam headlamp aim slightly outside the limits</cv:Description>
       <sdg:LevelOfSeverity>minor</sdg:LevelOfSeverity>
     </sdg:Deficiency>
     <sdg:Inspector>
