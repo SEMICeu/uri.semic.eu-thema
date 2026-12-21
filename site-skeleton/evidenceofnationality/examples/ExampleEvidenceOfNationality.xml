@@ -5,7 +5,7 @@
           xmlns:cv="http://data.europa.eu/m8g/xsd"
           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfNationality_v0.0.3.xsd">
+          xsi:schemaLocation="http://data.europa.eu/p4s/ EvidenceOfNationality_v0.0.4.xsd">
   <sdg:AttributeSet>
     <sdg:Attribute name="IssuingDate" type="xsd:date">2025-04-12</sdg:Attribute>
     <sdg:Attribute name="IssuingAuthority" xml:lang="nl">Dienst Burgerzaken van de Gemeente Amsterdam</sdg:Attribute>
